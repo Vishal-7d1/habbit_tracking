@@ -105,10 +105,7 @@ function initLoginForm() {
       try {
         const res = await AuthAPI.sendOtp(phoneVal, "login");
         if (res.success) {
-          showToast(res.message || `OTP Sent: ${res.data?.otp}`, "success");
-          if (res.data?.otp && otpInput) {
-            otpInput.value = res.data.otp;
-          }
+          showToast(res.message || "OTP sent successfully to your mobile number.", "success");
         } else {
           showToast(res.message || "Failed to send OTP.", "danger");
         }
@@ -254,10 +251,7 @@ function initRegisterForm() {
       try {
         const res = await AuthAPI.sendOtp(phoneVal, "signup");
         if (res.success) {
-          showToast(res.message || `OTP Sent: ${res.data?.otp}`, "success");
-          if (res.data?.otp && otpInput) {
-            otpInput.value = res.data.otp;
-          }
+          showToast(res.message || "OTP sent successfully to your mobile number.", "success");
         } else {
           showToast(res.message || "Failed to send OTP.", "danger");
         }

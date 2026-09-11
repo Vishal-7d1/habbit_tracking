@@ -34,6 +34,15 @@ const config = {
     fromEmail: process.env.FROM_EMAIL || "noreply@habittracker.com",
   },
 
+  sms: {
+    fast2smsApiKey: process.env.FAST2SMS_API_KEY,
+    twilio: {
+      accountSid: process.env.TWILIO_ACCOUNT_SID,
+      authToken: process.env.TWILIO_AUTH_TOKEN,
+      phoneNumber: process.env.TWILIO_PHONE_NUMBER,
+    },
+  },
+
   bcryptSaltRounds: parseInt(process.env.BCRYPT_SALT_ROUNDS, 10) || 10,
 };
 

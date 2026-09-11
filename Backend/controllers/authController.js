@@ -5,6 +5,7 @@ const asyncHandler = require("../middlewares/asyncHandler");
 const { AppError, sendSuccess } = require("../utils/sendResponse");
 const { sendTokenResponse, verifyRefreshToken, generateAccessToken } = require("../utils/generateToken");
 const { sendEmail, emailTemplates } = require("../utils/sendEmail");
+const { sendSms } = require("../utils/sendSms");
 const config = require("../config/env");
 
 const handleValidation = (req) => {
@@ -124,8 +125,10 @@ const sendOtp = asyncHandler(async (req, res) => {
 
   tempOtpStore[identifier] = { code: otpCode, expiresAt };
 
-  sendSuccess(res, 200, `OTP sent successfully. Code: ${otpCode}`, {
-    otp: otpCode,
+  // Dispatch SMS
+  await sendSms({ phone: identifier, code: otpCode });
+
+  sendSuccess(res, 200, "OTP sent successfully to your mobile number.", {
     identifier
   });
 });
