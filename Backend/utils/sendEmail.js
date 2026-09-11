@@ -90,6 +90,19 @@ const emailTemplates = {
       </div>
     `,
   }),
+  otpEmail: (otpCode) => ({
+    subject: `Your OTP Code: ${otpCode} - Habit Tracker`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; background:#0b0f19; color:#e5e7eb; padding: 32px; border-radius: 16px;">
+        <h2 style="color:#EAB308;">Your Habit Tracker Verification Code</h2>
+        <p>Use the following 6-digit OTP code to complete your verification:</p>
+        <div style="font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #EAB308; background: #1f293d; padding: 16px; text-align: center; border-radius: 8px; margin: 20px 0;">
+          ${otpCode}
+        </div>
+        <p style="font-size: 13px; color: #9ca3af;">This OTP code is valid for 10 minutes. Please do not share this code with anyone.</p>
+      </div>
+    `,
+  }),
 };
 
 module.exports = {

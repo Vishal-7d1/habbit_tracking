@@ -128,7 +128,18 @@ const sendOtp = asyncHandler(async (req, res) => {
   // Dispatch SMS
   await sendSms({ phone: identifier, code: otpCode });
 
-  sendSuccess(res, 200, "OTP sent successfully to your mobile number.", {
+  // Also dispatch Email if email address is present in req.body or on user profile
+  const recipientEmail = email || (identifier.includes("@") ? identifier : user?.email);
+  if (recipientEmail && recipientEmail.includes("@")) {
+    try {
+      const template = emailTemplates.otpEmail(otpCode);
+      await sendEmail({ to: recipientEmail, ...template });
+    } catch (err) {
+      console.error(`[OTP EMAIL] Failed to send OTP email: ${err.message}`);
+    }
+  }
+
+  sendSuccess(res, 200, "OTP sent successfully. Please check your mobile or email inbox.", {
     identifier
   });
 });
